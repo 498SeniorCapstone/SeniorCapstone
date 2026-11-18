@@ -66,17 +66,17 @@ function App() {
         <button onClick={() => navigate('/Search')}>Discover Recipes!</button>
         <div className="widget-grid" id="widget-grid">
           <section id="stats" className="widget">
-            <a onClick={() => navigate('/Stats')}>User Stats</a>
+            <h2 onClick={() => navigate('/Stats')}>User Stats</h2>
           </section>
 
           <section id="calendar" className="widget">
-            <a onClick={() => navigate('/Calendar')}>Calendar</a>
+            <h2 onClick={() => navigate('/Calendar')}>Calendar</h2>
              <h3>Recipes for this Week:</h3>
 
           </section>
 
           <section id="my-recipes" className="widget">
-            <button>My Recipes</button>
+            <h2>My Recipes</h2>
             {/* <div className="recipe-categories">
               <div className="category-item">
                 <h3 onClick={() => navigate('/My-Recipes/want-to-try')}>Want to Try</h3>
@@ -110,7 +110,7 @@ function App() {
           </section>
 
           <section id="shopping-list" className="widget">
-            <a onClick={() => navigate('/Shopping-List')}>Shopping List</a>
+            <h2 onClick={() => navigate('/Shopping-List')}>Shopping List</h2>
           </section>
         </div>
       </main> 
