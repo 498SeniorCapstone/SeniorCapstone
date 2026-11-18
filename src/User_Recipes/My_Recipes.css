@@ -1,0 +1,101 @@
+/* My Recipes styling, matched to the Settings page. Prefixed with "mr-". */
+
+.mr-page {
+  width: min(100% - 32px, 860px);
+  margin: 0 auto;
+  padding: 28px 0 56px;
+  color: #33432b;
+  text-align: left;
+}
+
+.mr-page h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.mr-intro {
+  margin: 0 0 24px;
+  color: #59634f;
+}
+
+.mr-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 20px;
+}
+
+.mr-tab {
+  padding: 8px 14px;
+  border: 1px solid #87917b;
+  border-radius: 999px;
+  background: #fffdf8;
+  color: #33432b;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mr-tab[aria-pressed="true"] {
+  border-color: #33432b;
+  background: #33432b;
+  color: #fff8e9;
+}
+
+.mr-card {
+  margin: 20px 0;
+  padding: 24px;
+  border: 1px solid rgba(51, 67, 43, 0.2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.mr-card h2 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+}
+
+.mr-meta {
+  margin: 0 0 4px;
+  color: #59634f;
+}
+
+.mr-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #33432b;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mr-message {
+  margin: 14px 0;
+  padding: 11px 14px;
+  border-radius: 8px;
+  background: #edf5e8;
+  color: #33432b;
+}
+
+.mr-message.mr-error {
+  background: #fff0ed;
+  color: #8c241b;
+}
+
+.mr-button {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid #33432b;
+  border-radius: 8px;
+  background: transparent;
+  color: #33432b;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 520px) {
+  .mr-card {
+    padding: 18px;
+  }
+}

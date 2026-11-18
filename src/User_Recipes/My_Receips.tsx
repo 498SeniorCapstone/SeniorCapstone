@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { supabase } from '../lib/supabase.ts';
+import './My_Recipes.css';
 
 type Recipe = {
     id: number;                       
@@ -22,6 +23,12 @@ type UserRecipe = {
     status: string;
     date_to_try: string | null;
 };
+
+const CATEGORIES = [
+  { slug: 'want-to-try', label: 'Want to try' },
+  { slug: 'plan-to-try', label: 'Plan to try' },
+  { slug: 'tried', label: 'Tried' },
+];
 
 function My_Recipes() {
   const { category } = useParams<{ category: string }>();
@@ -99,47 +106,58 @@ function My_Recipes() {
   );
 
   return (
-    <>
-      <div>This is my recipes</div>
-      <button className="back-button" onClick={() => navigate('/Dashboard')}>Back to Dashboard</button>
+    <main className="mr-page">
+       <div >
+        <button type="button" className="mr-button" onClick={() => navigate('/Dashboard')}>Back to dashboard</button>
+      </div>
+      <h1>My recipes</h1>
+      
+      <p className="mr-intro">Recipes you've saved, sorted by where you are with them.</p>
 
-      <div className="category-buttons">
-        <h2 onClick={() => updateParams('want-to-try')}>Want to Try</h2>
-        <h2 onClick={() => updateParams('plan-to-try')}>Plan to Try</h2>
-        <h2 onClick={() => updateParams('tried')}>Tried</h2>
+      <div className="mr-tabs" role="group" aria-label="Recipe categories">
+        {CATEGORIES.map(({ slug, label }) => (
+          <button
+            key={slug}
+            type="button"
+            className="mr-tab"
+            aria-pressed={normalizeStatus(selectedCategory) === normalizeStatus(slug)}
+            onClick={() => updateParams(slug)}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
-      <div>
-        {loading && <p>Loading...</p>}
-        {error && <p>Error: {error}</p>}
-        {!loading && !error && (
-          <div>
-            {displayedRecipes.map((recipe) => {
-              const saved = userRecipeById.get(recipe.id);
-              return (
-                <div className="displayedRecipe" key={recipe.id}>
-                  <h3>{recipe.Name}</h3>
-                  <p>Cuisine: {recipe.Cuisine}</p>
-                  <p>Time: {recipe.Time} minutes</p>
-                  {saved?.status === 'plan to try' && (
-                    <p>
-                      Planned for:{' '}
-                      {saved.date_to_try ?? 'No date set'}
-                    </p>
-                  )}
-                  {recipe.Link && (
-                    <a href={recipe.Link} target="_blank" rel="noopener noreferrer">
-                      View Recipe
-                    </a>
-                  )}
-                </div>
-              );
-            })}
-            {displayedRecipes.length === 0 && <p>No recipes found for this category.</p>}
-          </div>
-        )}
-      </div>
-    </>
+      {loading && <p className="mr-message" role="status">Loading...</p>}
+      {error && <p className="mr-message mr-error" role="alert">Error: {error}</p>}
+      {!loading && !error && (
+        <div>
+          {displayedRecipes.map((recipe) => {
+            const saved = userRecipeById.get(recipe.id);
+            return (
+              <section className="mr-card" key={recipe.id}>
+                <h2>{recipe.Name}</h2>
+                <p className="mr-meta">Cuisine: {recipe.Cuisine}</p>
+                <p className="mr-meta">Time: {recipe.Time} minutes</p>
+                {saved?.status === 'plan to try' && (
+                  <p className="mr-meta">
+                    Planned for: {saved.date_to_try ?? 'No date set'}
+                  </p>
+                )}
+                {recipe.Link && (
+                  <a className="mr-link" href={recipe.Link} target="_blank" rel="noopener noreferrer">
+                    View recipe
+                  </a>
+                )}
+              </section>
+            );
+          })}
+          {displayedRecipes.length === 0 && (
+            <p className="mr-message">No recipes found for this category.</p>
+          )}
+        </div>
+      )}
+    </main>
   );
 }
 
