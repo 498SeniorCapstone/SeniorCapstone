@@ -2,6 +2,9 @@ import './App.css'
 import { useState, useEffect } from "react";
 import {  useNavigate } from "react-router-dom";
 import { supabase } from './lib/supabase.ts';
+import notificationsIcon from "./assets/Apptrition_Notification_Button.png";
+import settingsIcon from "./assets/Apptrition_Settings_Button.png";
+
 
 
 type UserRecipe = {
@@ -48,13 +51,14 @@ function App() {
        {loading && <p>Loading...</p>}
         {error && <p>Error: {error}</p>}
       <header className="site-header-container">
+        <div />
         <h1 className="site-name">Apptrition</h1>
         <nav className="header-actions">
             <button className="icon"aria-label="Notifications" onClick={() => navigate('/Notifications')}>
-              <img src="src\assets\Apptrition_Notification_Button.png" alt="Notifications" />
+              <img src={notificationsIcon} alt="Notifications" />
             </button>
             <button className="icon" aria-label="Settings" onClick={() => navigate('/Settings')}>
-              <img src="src\assets\Apptrition_Settings_Button.png" alt="Settings" />
+              <img src={settingsIcon} alt="Settings" />
             </button>
             <button className="icon" aria-label="Profile" onClick={() => navigate('/User-Profile')}>
               {/*<img src="src\assets\Apptrition_Profile.png" alt="Profile" />*/}
@@ -113,6 +117,7 @@ function App() {
             <h2 onClick={() => navigate('/Shopping-List')}>Shopping List</h2>
           </section>
         </div>
+        <button aria-label="Help" onClick={() => navigate('/Help')}>Help Page</button>
       </main> 
     </div>
   )
