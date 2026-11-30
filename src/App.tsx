@@ -80,7 +80,7 @@ function App() {
           </section>
 
           <section id="my-recipes" className="widget">
-            <h2 onClick={() => navigate('/My-Recipes')}>My Recipes</h2>
+            <h2>My Recipes</h2>
             {/* <div className="recipe-categories">
               <div className="category-item">
                 <h3 onClick={() => navigate('/My-Recipes/want-to-try')}>Want to Try</h3>
