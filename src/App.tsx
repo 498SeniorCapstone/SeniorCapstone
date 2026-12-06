@@ -5,7 +5,7 @@ import { supabase } from './lib/supabase.ts';
 import notificationsIcon from "./assets/Apptrition_Notification_Button.png";
 import settingsIcon from "./assets/Apptrition_Settings_Button.png";
 import searchIcon from "./assets/Apptrition_Search_Button.png";
-import profileIcon from "./assets/Apptrition_Profile.png";
+import profileIcon from "./assets/Apptrition_Profile_Button.png";
 
 
 
@@ -53,8 +53,6 @@ function App() {
        {loading && <p>Loading...</p>}
         {error && <p>Error: {error}</p>}
       <header className="site-header-container">
-        <div />
-        <h1 className="site-name">Apptrition</h1>
         <nav className="header-actions-left">
             <button className="icon" aria-label="Settings" onClick={() => navigate('/Settings')}>
               <img src={settingsIcon} alt="Settings" />
@@ -63,6 +61,7 @@ function App() {
               <img src={profileIcon} alt="Profile" />
             </button>
           </nav>
+        <h1 className="site-name">Apptrition</h1>
         <nav className="header-actions-right">
           <button className="icon"aria-label="Notifications" onClick={() => navigate('/Notifications')}>
               <img src={notificationsIcon} alt="Notifications" />
