@@ -301,25 +301,23 @@ html{
   color: var(--color-header-text);
 }
 
-.site-header{
-  position:relative;
-  display: fex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  width: 100%;
-
-}
-
-.site-header h1{
+.site-name{
   margin:0;
   font-size: 1.4rem;
+  text-align:center;
 }
 
-.header-actions{
-  justify-self: end;
+
+.header-actions-left,
+.header-actions-right
+{
   display:flex;
   gap:var(--space-2);
+  align-items:center;
+}
+
+.header-actions-right{
+  justify-content:flex-end;
 }
 /*
 .site-header a{
