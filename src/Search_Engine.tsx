@@ -160,8 +160,7 @@ function Search_Engine() {
         }
     }
 
-
-  return (
+return (
         <div>
             <div className="search-header-container">
                 <button className="back-button" onClick={() => navigate('/Dashboard')}>Back to Dashboard</button>
@@ -182,37 +181,37 @@ function Search_Engine() {
                     </button>
                 )}
             </div>
-            <div className="results-container">
+            <div className="sr-list">
                 {loading ? (
-                    <p>Loading recipes...</p>
+                    <p className="sr-message" role="status">Loading recipes...</p>
                 ) : error ? (
-                    <p>Error: {error}</p>
+                    <p className="sr-message sr-error" role="alert">Error: {error}</p>
                 ) : searchResults.length > 0 ? (
                     searchResults.map((item) => (
-                        <div key={item.id} className="result-item">
-                            <div className="result-item-content">
-                                <h2>{item.Name}</h2>
-                                <button onClick={() => openSaveModal(item)}>Save</button>
-                            <p>
-                                {[item.Cuisine, item['Meal Type'], item.Time ? `${item.Time} min` : null]
-                                    .filter(Boolean)
-                                    .join(' · ')}
-                            </p>
-                            {item.Link && (
-                                <a href={item.Link} target="_blank" rel="noreferrer">
-                                    View recipe
-                                </a>
-                            )}
+                        <section key={item.id} className="sr-card">
+                            <div className="sr-card-body">
+                                <h2 className="sr-title">{item.Name}</h2>
+                                <p className="sr-meta">
+                                    {[item.Cuisine, item['Meal Type'], item.Time ? `${item.Time} min` : null]
+                                        .filter(Boolean)
+                                        .join(' · ')}
+                                </p>
+                                {item.Link && (
+                                    <a className="sr-link" href={item.Link} target="_blank" rel="noreferrer">
+                                        View recipe
+                                    </a>
+                                )}
                             </div>
-                        </div>
+                            <button className="sr-button" onClick={() => openSaveModal(item)}>Save</button>
+                        </section>
                     ))
                 ) : (
-                    <p>Recipes will appear here.</p>
+                    <p className="sr-message">Recipes will appear here.</p>
                 )}
             </div>
             {recipeToSave && (
-                <div className="modal-overlay" onClick={closeSaveModal}>
-                    <div className="modal" onClick={(e) => e.stopPropagation()}>
+                <div className="sr-overlay" onClick={closeSaveModal}>
+                    <div className="sr-modal" role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
                         <h3>Save "{recipeToSave.Name}"</h3>
 
                         <label htmlFor="status-select">Status</label>
@@ -237,11 +236,11 @@ function Search_Engine() {
                             </>
                         )}
 
-                        {saveError && <p className="modal-error">{saveError}</p>}
+                        {saveError && <p className="sr-message sr-error" role="alert">{saveError}</p>}
 
-                        <div className="modal-actions">
-                            <button onClick={closeSaveModal} disabled={saving}>Cancel</button>
-                            <button onClick={handleSaveRecipe} disabled={saving}>
+                        <div className="sr-modal-actions">
+                            <button className="sr-button sr-secondary" onClick={closeSaveModal} disabled={saving}>Cancel</button>
+                            <button className="sr-button" onClick={handleSaveRecipe} disabled={saving}>
                                 {saving ? 'Saving...' : 'Save'}
                             </button>
                         </div>
