@@ -116,7 +116,7 @@ function Search_Engine() {
 return (
         <div>
             <div className="search-header-container">
-                <button className="back-button" onClick={() => navigate('/Dashboard')}>Back to Dashboard</button>
+                <button className="sr-button" onClick={() => navigate('/Dashboard')}>Back to Dashboard</button>
                 <h1 className="search-title">Search Apptrition's Recipes</h1>
             </div>
             <div className="search-bar-container">

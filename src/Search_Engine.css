@@ -62,16 +62,15 @@
 
 /* Buttons */
 .sr-button {
-  min-height: 42px;
+   min-height: 42px;
   padding: 9px 16px;
-  border: 0;
+  border: 1px solid #33432b;
   border-radius: 8px;
-  background: #33432b;
-  color: #fff8e9;
+  background: transparent;
+  color: #33432b;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
-  flex-shrink: 0;
 }
 
 .sr-button:disabled {
