@@ -4,6 +4,8 @@ import {  useNavigate } from "react-router-dom";
 import { supabase } from './lib/supabase.ts';
 import notificationsIcon from "./assets/Apptrition_Notification_Button.png";
 import settingsIcon from "./assets/Apptrition_Settings_Button.png";
+import searchIcon from "./assets/Apptrition_Search_Button.png";
+import profileIcon from "./assets/Apptrition_Profile.png";
 
 
 
@@ -53,21 +55,25 @@ function App() {
       <header className="site-header-container">
         <div />
         <h1 className="site-name">Apptrition</h1>
-        <nav className="header-actions">
-            <button className="icon"aria-label="Notifications" onClick={() => navigate('/Notifications')}>
-              <img src={notificationsIcon} alt="Notifications" />
-            </button>
+        <nav className="header-actions-left">
             <button className="icon" aria-label="Settings" onClick={() => navigate('/Settings')}>
               <img src={settingsIcon} alt="Settings" />
             </button>
             <button className="icon" aria-label="Profile" onClick={() => navigate('/User-Profile')}>
-              {/*<img src="src\assets\Apptrition_Profile.png" alt="Profile" />*/}
+              <img src={profileIcon} alt="Profile" />
             </button>
+          </nav>
+        <nav className="header-actions-right">
+          <button className="icon"aria-label="Notifications" onClick={() => navigate('/Notifications')}>
+              <img src={notificationsIcon} alt="Notifications" />
+            </button>
+          <button className="icon" aria-label="Search" onClick={() => navigate('/Search')}>
+            <img src={searchIcon} alt="Search" />
+          </button>
           </nav>
       </header>
 
       <main>
-        <button onClick={() => navigate('/Search')}>Discover Recipes!</button>
         <div className="widget-grid" id="widget-grid">
           <section id="stats" className="widget">
             <h2 onClick={() => navigate('/Stats')}>User Stats</h2>
