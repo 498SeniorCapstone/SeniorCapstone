@@ -11,6 +11,7 @@ import type { AccountUpgradeResult, AuthFlowResult, SignInValues, SignUpValues }
 import { Questionnaire, submitDemoPreferences } from '../questionarre'
 import type { MealPreferences } from '../questionarre'
 import { supabase, supabaseConfigurationError } from '../lib/supabase'
+import { syncDueNotifications } from '../Notifications/notificationStore'
 
 function demoDraftScope(profileId: number) {
   return `demo-profile:${profileId}`
@@ -31,10 +32,13 @@ export function AppGate() {
   // or configuration failures visible instead of treating them as sign-out.
   const [restoreState, setRestoreState] = useState<RestoreState>('loading')
   const [restoreError, setRestoreError] = useState('')
+  const [notificationSyncError, setNotificationSyncError] = useState('')
   // Each restore gets a number. An older request cannot overwrite state after
   // sign-out, reset, or a different Auth account becomes active.
   const restoreRequest = useRef(0)
   const activeAuthUserId = useRef<string | null>(null)
+  const notificationUserId = demoProfile?.auth_user_id
+  const questionnaireCompleted = demoProfile?.questionnare_completed === true
 
   const applyProfile = useCallback((profile: DemoProfile | null) => {
     setDemoProfile(profile)
@@ -84,6 +88,22 @@ export function AppGate() {
     })
     return () => authSubscription.subscription.unsubscribe()
   }, [restore])
+
+  useEffect(() => {
+    if (!notificationUserId || !questionnaireCompleted) return
+
+    let active = true
+    void syncDueNotifications(notificationUserId)
+      .then(() => {
+        if (active) setNotificationSyncError('')
+      })
+      .catch(reason => {
+        if (active) {
+          setNotificationSyncError(reason instanceof Error ? reason.message : 'Notifications could not be synchronized.')
+        }
+      })
+    return () => { active = false }
+  }, [notificationUserId, questionnaireCompleted])
 
   const beginDemo = async (displayName: string) => {
     const profile = await selectDemoProfile(displayName)
@@ -167,6 +187,7 @@ export function AppGate() {
   return <>
     {!isQuestionnaireComplete && <AccountUpgradePanel profile={demoProfile} onRequest={requestAccountUpgrade} onFinish={finishAccountUpgrade} />}
     {SHOW_QUESTIONNAIRE && !isQuestionnaireComplete && <Questionnaire key={demoProfile.id} draftScope={demoDraftScope(demoProfile.id)} onComplete={completeDemoQuestionnaire} />}
+    {notificationSyncError && <p role="alert">{notificationSyncError}</p>}
     <Outlet />
   </>
 }

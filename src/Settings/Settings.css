@@ -1,0 +1,166 @@
+.settings-page {
+  width: min(100% - 32px, 860px);
+  margin: 0 auto;
+  padding: 28px 0 56px;
+  color: #33432b;
+  text-align: left;
+}
+
+.settings-page h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.settings-page > p {
+  margin: 0 0 24px;
+}
+
+.settings-page .settings-section {
+  margin: 20px 0;
+  padding: 24px;
+  border: 1px solid rgba(51, 67, 43, .2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .55);
+}
+
+.settings-page .settings-section h2 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+}
+
+.settings-page .section-description {
+  margin: 0 0 18px;
+  color: #59634f;
+}
+
+.settings-page .settings-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.settings-page .settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.settings-page input,
+.settings-page select,
+.settings-page textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #87917b;
+  border-radius: 7px;
+  background: #fffdf8;
+  color: #24311e;
+  font: inherit;
+}
+
+.settings-page textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.settings-page fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.settings-page legend {
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.settings-page .settings-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.settings-page .settings-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid #87917b;
+  border-radius: 999px;
+  background: #fffdf8;
+  cursor: pointer;
+}
+
+.settings-page .settings-option input {
+  width: 16px;
+  min-height: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #33432b;
+}
+
+.settings-page .settings-message {
+  margin: 14px 0;
+  padding: 11px 14px;
+  border-radius: 8px;
+}
+
+.settings-page .settings-error {
+  background: #fff0ed;
+  color: #8c241b;
+}
+
+.settings-page .settings-notice {
+  background: #edf5e8;
+  color: #33432b;
+}
+
+.settings-page .settings-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.settings-page .settings-button {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #33432b;
+  color: #fff8e9;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.settings-page .settings-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.settings-page .settings-back {
+  border: 1px solid #33432b;
+  background: transparent;
+  color: #33432b;
+}
+
+.settings-page .settings-unit-fields {
+  display: flex;
+  gap: 8px;
+}
+
+.settings-page .settings-spaced-field {
+  margin-top: 16px;
+}
+
+@media (max-width: 520px) {
+  .settings-page .settings-section {
+    padding: 18px;
+  }
+
+  .settings-page .settings-actions {
+    flex-direction: column-reverse;
+  }
+}
