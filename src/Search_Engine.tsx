@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { Search, X, } from 'lucide-react';
 import {supabase} from './lib/supabase';
 import { useNavigate } from "react-router-dom";
+import { addNotification } from './Notifications/notificationStore';
 import './Search_Engine.css';
 
 type Recipe = {
@@ -82,6 +83,7 @@ function Search_Engine() {
     const [status, setStatus] = useState<Status>('want to try');
     const [saving, setSaving] = useState<boolean>(false);
     const [saveError, setSaveError] = useState<string | null>(null);
+    const [notificationError, setNotificationError] = useState('');
 
     const openSaveModal = (recipe: Recipe) => {
         setRecipeToSave(recipe);
@@ -97,19 +99,64 @@ function Search_Engine() {
 
         setSaving(true);
         setSaveError(null);
+        setNotificationError('');
 
-        const { error } = await supabase.rpc('save_recipe', {
-            p_recipe_id: recipeToSave.id,
-            p_status: status,
-            p_date_to_try: status === 'plan to try' && dateToTry ? dateToTry : null,
-        });
+        let recipeSaved = false;
+        try {
+            const recipe = recipeToSave;
+            const savedStatus = status;
+            const plannedDate = status === 'plan to try' && dateToTry ? dateToTry : null;
+            const { error } = await supabase.rpc('save_recipe', {
+                p_recipe_id: recipe.id,
+                p_status: savedStatus,
+                p_date_to_try: plannedDate,
+            });
 
-        setSaving(false);
-        if (error) {
-            setSaveError(error.message);
-        }
-        else{
-            closeSaveModal()
+            if (error) throw error;
+            recipeSaved = true;
+
+            const { data: authData, error: authError } = await supabase.auth.getUser();
+            if (authError) throw authError;
+            if (!authData.user) throw new Error('Recipe saved, but no signed-in account was found for its notification.');
+
+            let myRecipeId: number | null = null;
+            if (savedStatus === 'tried') {
+                const { data: savedRecipe, error: savedRecipeError } = await supabase
+                    .from('my_recipes')
+                    .select('id')
+                    .eq('recipe_id', recipe.id)
+                    .maybeSingle();
+                if (savedRecipeError) throw savedRecipeError;
+                if (!savedRecipe) throw new Error('The saved recipe could not be found for its rating prompt.');
+                myRecipeId = savedRecipe.id;
+            }
+
+            const name = recipe.Name ?? 'Your recipe';
+            const isFollowUp = savedStatus === 'tried';
+            const message = isFollowUp
+                ? `You saved ${name} as tried. Rate it below.`
+                : savedStatus === 'plan to try' && plannedDate
+                    ? `${name} is on your plan for ${plannedDate}. We'll check in on that day.`
+                    : `${name} was added to your ${savedStatus} recipes.`;
+            await addNotification(authData.user.id, {
+                    eventKey: isFollowUp && myRecipeId !== null ? `recipe-rating:${myRecipeId}` : undefined,
+                kind: isFollowUp ? 'recipe_followup' : 'recipe_added',
+                title: isFollowUp ? `Rate ${name}` : 'Recipe saved',
+                message,
+                recipeId: recipe.id,
+                myRecipeId,
+            });
+            closeSaveModal();
+        } catch (reason) {
+            const message = reason instanceof Error ? reason.message : 'The recipe could not be saved.';
+            if (recipeSaved) {
+                setNotificationError(`The recipe may have been saved, but its notification could not be created: ${message}`);
+                closeSaveModal();
+            } else {
+                setSaveError(message);
+            }
+        } finally {
+            setSaving(false);
         }
     }
 
@@ -119,6 +166,7 @@ return (
                 <button className="sr-button" onClick={() => navigate('/Dashboard')}>Back to Dashboard</button>
                 <h1 className="search-title">Search Apptrition's Recipes</h1>
             </div>
+            {notificationError && <p role="alert">{notificationError}</p>}
             <div className="search-bar-container">
                 <Search className="search-icon" />
                 <input
