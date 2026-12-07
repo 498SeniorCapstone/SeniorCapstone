@@ -6,6 +6,7 @@ import notificationsIcon from "./assets/Apptrition_Notification_Button.png";
 import settingsIcon from "./assets/Apptrition_Settings_Button.png";
 import searchIcon from "./assets/Apptrition_Search_Button.png";
 import profileIcon from "./assets/Apptrition_Profile_Button.png";
+import helpIcon from "./assets/Apptrition_Help_Button.png";
 
 
 
@@ -122,7 +123,9 @@ function App() {
             <h2 onClick={() => navigate('/Shopping-List')}>Shopping List</h2>
           </section>
         </div>
-        <button aria-label="Help" onClick={() => navigate('/Help')}>Help Page</button>
+        <button className="icon" aria-label="Help" onClick={() => navigate('/Help')}>
+            <img src={helpIcon} alt="Help" />
+          </button>
       </main> 
     </div>
   )
