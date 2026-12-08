@@ -6,8 +6,9 @@ function User_Info() {
 
   return (
     <>
-    <a className="site-name">Website Name</a>
-    <button aria-label="Back to Dashboard" onClick={() => navigate('/Dashboard')}>Back to Dashboard</button>
+    <a className="site-name">Apptrition</a>
+    <div className="profile-actions">
+    </div>
       <h1>
         this is user profile 
       </h1>
