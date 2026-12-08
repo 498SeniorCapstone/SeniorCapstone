@@ -380,10 +380,19 @@ html{
   display:block;
 }
 
+.icon img.helpIcon{
+  width: 90px;
+  height: 60px;
+  display:block;
+  
+}
+
 button.icon:hover img{
   box-shadow: 0 0 12px rgba(140,200, 60, 0.8);
   transform: scale(1.1);
 }
+
+
 
 
 

@@ -62,8 +62,8 @@ function UserProfile() {
 
   return (
     <div className="stats-page">
-      {backButton}
-      <h1 className="stats-title">Your Profile</h1>
+      
+      <div><h1 className="stats-title">Your Profile</h1></div>{backButton}
 
       <div className="stats-panel">
         <div className="stats-grid">

@@ -124,7 +124,7 @@ function App() {
           </section>
         </div>
         <button className="icon" aria-label="Help" onClick={() => navigate('/Help')}>
-            <img src={helpIcon} alt="Help" />
+            <img src={helpIcon} alt="Help" className="helpIcon"/>
           </button>
       </main> 
     </div>
