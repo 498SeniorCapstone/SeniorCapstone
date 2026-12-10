@@ -1,8 +1,8 @@
-import { useNavigate } from "react-router-dom";
+//import { useNavigate } from "react-router-dom";
 
 function User_Info() {
   //navigation
-  const navigate = useNavigate();
+  //const navigate = useNavigate();
 
   return (
     <>
